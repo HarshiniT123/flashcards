@@ -85,5 +85,7 @@ Score: 5/5
 - [x ] Ask questions and keep a score
 - [x ] Track missed terms and re-quiz them
 - [x ] Polish, Javadoc header, and README
+- [x ] Save missed terms between sessions (feature branch)
+- [ ] Shuffle the questions
 
 ## Demo
