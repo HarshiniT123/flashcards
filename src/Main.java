@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.PrintWriter;
 /**
  * A flashcard quiz that re-quizzes only the terms the user misses.
  *
@@ -58,20 +59,44 @@ public class Main {
         out.println("Score: " + score + "/" + cards.size());
         return missed;
     }
+    /**
+     * Saves the missed cards so they can be studied next session.
+     *
+     */
+    public static void saveMissed(ArrayList<String> missed) {
+        try {
+            PrintWriter writer = new PrintWriter("missed.txt");
+            for (String card : missed) {
+                writer.println(card);
+            }
+            writer.close();
+        } catch (FileNotFoundException e) {
+            out.println("Could not save missed terms.");
+        }
+    }
 
-    public static void main(String[] args) {
+     public static void main(String[] args) {
         Scanner keyboard = new Scanner(System.in);
         ArrayList<String> cards = loadCards("terms.txt");
+        
+        if (new File("missed.txt").exists()) {
+            out.print("Study only the weak terms from last session? (y/n): ");
+            if (keyboard.nextLine().equals("y")) {
+                cards = loadCards("missed.txt");
+            }
+        }
         if (cards.isEmpty()) {
             out.println("No cards found. Add lines like: term | definition");
             return;
         }
+        
         ArrayList<String> missed = quiz(cards, keyboard);
-        if(missed.isEmpty()) {
+        if (missed.isEmpty()) {
             out.println("Perfect, nothing to review!");
         } else {
             out.println("Re-quizzing " + missed.size() + " missed terms...");
-            quiz(missed, keyboard);
+            missed = quiz(missed, keyboard);
         }
+        saveMissed(missed);
     }
 }
