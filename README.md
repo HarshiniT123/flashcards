@@ -13,8 +13,10 @@ A Java program that quizzes me on vocab terms from a file and tracks the ones I 
 The program reads `term | definition` lines from `terms.txt` into an ArrayList. It shows me each
 term, I type my answer, it shows the real definition, and I tell it whether I got it right.
 Terms I miss go into a second ArrayList and get a second round, then the score is shown.
+Terms I still miss after that are saved to `missed.txt`, so I can start my next session with
+only those.
 
-![Flowchart](docs/tools%20final%20project.drawio%20%281%29.png)
+![Flowchart](docs/flowchart.png)
 
 ## MVP scope
 - Load terms and definitions from `terms.txt`
@@ -23,14 +25,9 @@ Terms I miss go into a second ArrayList and get a second round, then the score i
 - Re-quiz only the missed terms
 - Show my score at the end
 
-## Future plans
-- Save missed terms between sessions
-- Shuffle the questions
-- Support decks for other classes
-
 ## Tech stack
-- Java (standard library only like Scanner, File, ArrayList)
-- Plain text file for the terms
+- Java (standard library only: Scanner, File, PrintWriter, ArrayList)
+- Plain text files for storage (`terms.txt` for all cards, `missed.txt` for saved weak terms)
 - No external tools, API, or database
 - Run in the Windows PowerShell terminal
 
@@ -41,8 +38,7 @@ Terms I miss go into a second ArrayList and get a second round, then the score i
 4. Compile: `javac src/Main.java`
 5. Run: `java -cp src Main`
 
-To use your own terms, edit `terms.txt`. Put one card per line in this format, with only one `|` per line:
-`term | definition`
+To use your own terms, edit `terms.txt`. Put one card per line in this format, with only one `|` per line: `term | definition`
 
 ### Example run
 Example `terms.txt`:
@@ -78,14 +74,26 @@ Did you get it right? (y/n): y
 ...
 Score: 5/5
 ```
+The next time I run the program, it asks `Study only the weak terms from last session? (y/n)`,
+and answering `y` quizzes only the terms saved in `missed.txt`.
+
+## What Changed Since HW9
+- Grading is self-graded: I type my answer, the program shows the real definition, and I answer
+  y/n, because a typed definition almost never matches word for word.
+- Saving missed terms between sessions was a Schedule item, and I built it on its own branch
+  (`feature/save-missed-terms`).
 
 ## Roadmap
-- [x ] Set up repo and sample terms
-- [x ] Read the file and split terms from definitions
-- [x ] Ask questions and keep a score
-- [x ] Track missed terms and re-quiz them
-- [x ] Polish, Javadoc header, and README
-- [x ] Save missed terms between sessions (feature branch)
-- [ ] Shuffle the questions
+- [x] Set up repo and sample terms
+- [x] Read the file and split terms from definitions
+- [x] Ask questions and keep a score
+- [x] Track missed terms and re-quiz them
+- [x] Polish, Javadoc header, and README
+- [x] Save missed terms between sessions (feature branch)
+
+## Future plans
+- Shuffle the questions
+- Support decks for other classes
 
 ## Demo
+(paste )
