@@ -96,4 +96,4 @@ and answering `y` quizzes only the terms saved in `missed.txt`.
 - Support decks for other classes
 
 ## Demo
-(paste )
+https://youtu.be/Q9QAbyEtJLI 
